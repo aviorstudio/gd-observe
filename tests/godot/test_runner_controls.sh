@@ -2,24 +2,23 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-runner="${TOOLS_ROOT:?Pinned cookbook tools required}/helpers/godot-test.py"
 project="$(cd "$script_dir/../.." && pwd)"
 fixtures="$script_dir/runner_fixtures"
-scratch="$(mktemp -d)"
+scratch="$(mktemp -d "$script_dir/.runner-fixtures.XXXXXX")"
 trap 'rm -rf "$scratch"' EXIT
 
 expect_pass() {
   fixture="$1"
   rm -f "$scratch"/*
   cp "$fixtures/$fixture" "$scratch/$fixture"
-  python3 "$runner" --project "$project" --directory "$scratch" --sentinel-prefix "PASS gd-observe" --timeout 2
+  akros godot suite --project "$project" --directory "$scratch" --sentinel-prefix "PASS gd-observe" --timeout 2
 }
 
 expect_fail() {
   fixture="$1"
   rm -f "$scratch"/*
   cp "$fixtures/$fixture" "$scratch/$fixture"
-  if python3 "$runner" --project "$project" --directory "$scratch" --sentinel-prefix "PASS gd-observe" --timeout 1; then
+  if akros godot suite --project "$project" --directory "$scratch" --sentinel-prefix "PASS gd-observe" --timeout 1; then
     echo "FAIL: gate accepted negative control $fixture" >&2
     exit 1
   fi
@@ -32,7 +31,7 @@ expect_fail unreachable_assertion_test.gd
 expect_fail parse_failure_test.gd
 expect_fail timeout_test.gd
 rm -f "$scratch"/*
-if python3 "$runner" --project "$project" --directory "$scratch" --sentinel-prefix "PASS gd-observe" --timeout 1; then
+if akros godot suite --project "$project" --directory "$scratch" --sentinel-prefix "PASS gd-observe" --timeout 1; then
   echo "FAIL: gate accepted a missing Godot suite" >&2
   exit 1
 fi

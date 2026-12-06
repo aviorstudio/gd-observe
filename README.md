@@ -1,4 +1,4 @@
-<!-- Generated from private documentation source. Do not edit directly. Source SHA256: c0f4f2caacada208c798631769dc2661644e9303269811fad052beed446b57bf -->
+<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 307fd513f6bccd648e0f48f1d6e496c7ddae9ab6e31824e2cec2279f1fb90f71 -->
 
 # gd-observe
 
@@ -276,9 +276,9 @@ mise run build
 mise run test
 ```
 
-`mise run setup` fetches the cookbook at the exact source pinned in the generated `mise.toml` task block and installs the declared SDKs and checksum-verified Godot engine/templates. `mise.toml` owns tool versions; `cookbook.toml` declares package inputs and native test entrypoints. The root Mise tasks and workflow callers are generated from the shared cookbook.
+`mise run setup` installs the locked tools and verifies the pinned Akros release and Godot engine. `mise.toml` declares the native test commands, and `package.files` lists the add-on source included in the release ZIP.
 
-`mise run build` produces and validates the closed-manifest addon ZIP and checksum. `mise run test` runs source/configuration checks, native Godot behavior and failure controls, packaged editor lifecycle acceptance and tracked-source security checks. It requires an existing current build for integration checks and never builds one implicitly. Individual groups are available as `mise run test:lint`, `mise run test:unit`, `mise run test:integration` and `mise run test:security`. Build and fresh test-session evidence stays in `.artifacts/verification`.
+`mise run build` produces and validates the closed-manifest addon ZIP and checksum. `mise run test` runs source/configuration checks, native Godot behavior and failure controls, packaged editor lifecycle acceptance and tracked-source security checks. It requires an existing current build for integration checks and never builds one implicitly. Individual groups are available as `mise run test:lint`, `mise run test:unit`, `mise run test:integration` and `mise run test:security`. The packaged add-on and checksum are in `dist/`.
 
 `mise run fmt` applies native GDScript formatting. `mise run clean` removes declared generated outputs while preserving source, credentials and retained data. Build and install the Rust companion from [gd-observe-cli](https://github.com/aviorstudio/gd-observe-cli).
 
