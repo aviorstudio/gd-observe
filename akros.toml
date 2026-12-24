@@ -3,9 +3,15 @@ version = 2
 [[recipes]]
 name = "godot-addon"
 path = "addon"
-
 [workflows]
 ci = "godot-addon"
+merge = "ci"
+
+[workflows.release]
+kind = "godot-addon"
+addon = "@aviorstudio_gd-observe"
+tag_prefix = "gd-v"
+initial = "bump"
 
 [merge]
 mode = "auto"
