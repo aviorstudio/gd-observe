@@ -1,0 +1,23 @@
+name: Akros configuration
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  merge_group:
+    types: [checks_requested]
+  push:
+    branches: [main]
+
+permissions: {}
+concurrency:
+  group: akros-configuration-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  configuration:
+    name: ${{ github.event.pull_request.draft == true && 'Draft - Configuration' || 'Configuration' }}
+    if: github.event.pull_request.draft != true
+    permissions:
+      contents: read
+    uses: nicodes/akros/.github/workflows/check-configuration.yml@a0546ab1bc3f6b042f7228d2ab843ecb4a21ee4b
+    with:
+      runner: ubuntu-24.04
